@@ -31,9 +31,17 @@ app.use(express.json());
 /////////////////////////////////////////////
 // routes
 app.get('/quotes', async (req, res) => {
-    const quotes = await db.all('SELECT text FROM quotes');
-    res.json(quotes);
+  const quotes = await db.all('SELECT id, text, speaker, source FROM quotes');
+  res.json(quotes);
 });
+
+app.delete('/delete/:id', async (req, res) => {
+    const quoteId = req.params.id;
+    const result = await db.run('DELETE FROM quotes WHERE id = ?', quoteId);
+    res.json({ status: 'ok' });
+});
+
+
 
 app.post('/quote_search', async (req, res) => {
     const searchString = req.body.query;
